@@ -4,6 +4,7 @@ import asyncio
 from datetime import datetime
 from pathlib import Path
 
+import maibot_sdk
 import pytest
 from fakes import FakeCtx, make_settings
 
@@ -29,7 +30,7 @@ def test_happy_path(monkeypatch: pytest.MonkeyPatch) -> None:
     assert snap.identity.account is None
     assert snap.identity.local_time == NOW
     assert snap.runtime.host_version == "1.3.1"
-    assert snap.runtime.sdk_version == "2.8.2"
+    assert snap.runtime.sdk_version == maibot_sdk.__version__
     assert snap.runtime.plugin_version == "0.1.0"
     assert [p.plugin_id for p in snap.runtime.plugins or ()] == ["com.0-hz.maibook", "com.0-hz.maifetch"]
     assert snap.runtime.plugin_count == 2
