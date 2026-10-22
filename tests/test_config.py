@@ -139,7 +139,7 @@ def test_manifest_matches_spec() -> None:
     assert manifest["id"] == "com.0-hz.maifetch"
     assert manifest["version"] == "0.2.0"
     assert manifest["host_application"] == {"min_version": "1.3.1", "max_version": "1.3.99"}
-    assert manifest["sdk"] == {"min_version": "2.8.2", "max_version": "2.14.99"}
+    assert manifest["sdk"] == {"min_version": "2.8.2", "max_version": "2.16.99"}
     assert set(manifest["capabilities"]) == {
         "config.get",
         "database.get",
